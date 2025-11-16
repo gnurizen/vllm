@@ -246,7 +246,7 @@ class Worker(WorkerBase):
             )
             if self.init_snapshot.free_memory < self.requested_memory:
                 GiB = lambda b: round(b / GiB_bytes, 2)
-                raise ValueError(
+                msg = (
                     f"Free memory on device "
                     f"({GiB(self.init_snapshot.free_memory)}/"
                     f"{GiB(self.init_snapshot.total_memory)} GiB) on startup "
@@ -255,6 +255,7 @@ class Worker(WorkerBase):
                     f"{GiB(self.requested_memory)} GiB). Decrease GPU memory "
                     f"utilization or reduce GPU memory used by other processes."
                 )
+                logger.error(msg)
         else:
             raise RuntimeError(f"Not support device type: {self.device_config.device}")
 
